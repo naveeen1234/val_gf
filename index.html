@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Panda Love Story 🐼💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#c50a13;
+    overflow-x:hidden;
+    text-align:center;
+    color:white;
+}
+
+/* Heart Background */
+.heart-bg{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background-image:url('heart background.jpg');
+    background-size:cover;
+    background-position:center;
+    opacity:0.35;
+    filter:brightness(0.7);
+    z-index:-1;
+}
+
+/* Slides */
+.slide{
+    display:none;
+    min-height:100vh;
+    padding:40px 20px;
+    opacity:0;
+    transition:opacity 1s ease;
+}
+
+.slide.active{
+    display:block;
+    opacity:1;
+}
+
+h1{
+    font-size:32px;
+}
+
+.pandas img{
+    width:220px;
+    border-radius:20px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{   
+    0%,100%{transform:translateY(0);}
+    50%{transform:translateY(-20px);}
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4da6;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    font-size:16px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff4da6;
+    color:white;
+    transform:scale(1.1);
+}
+
+/* Love Letter Font */
+.love-letter{
+    font-family:'Great Vibes',cursive;
+    font-size:30px;
+    line-height:1.4;
+}
+
+/* Video */
+video{
+    width:300px;
+    border-radius:20px;
+    margin-top:20px;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+/* Responsive */
+@media(max-width:600px){
+    h1{font-size:22px;}
+    .pandas img{width:170px;}
+    video{width:220px;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart-bg"></div>
+
+<!-- FIRST PAGE -->
+<div class="slide active">
+    <h1>🐼💘 Will You Be My Valentine? 💘🐼</h1>
+    <div class="pandas">
+        <img src="valentine 1.webp">
+    </div>
+    <button onclick="goToSlide(1)">Yes 😍</button>
+    <button onclick="moveNo(this)">No 😜</button>
+</div>
+
+<!-- Rose Day -->
+<div class="slide">
+    <h1>🌹 7th – Rose Day 🌹</h1>
+    <div class="pandas">
+        <img src="rose panda.webp">
+    </div>
+    <p>“இந்த ரோஜாவின் ஒவ்வொரு இதழும் ‘நான் உன்னை காதலிக்கிறேன்’ என்று சொல்லுது.” 💖</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Propose Day -->
+<div class="slide">
+    <h1>💍 8th – Propose Day 💍</h1>
+    <div class="pandas">
+        <img src="propose panda.webp">
+    </div>
+    <p>“என் இதயம் உன்னை தேர்வு செய்துடுச்சு… நீ என்னை தேர்வு செய்றியா?”💘</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Chocolate Day -->
+<div class="slide">
+    <h1>🍫 9th – Chocolate Day 🍫</h1>
+    <div class="pandas">
+        <img src="choclate panda.webp">
+    </div>
+    <p>“நீ என் வாழ்க்கையில் வந்ததாலே எல்லாம் இனிப்பாயிட்டுச்சு.” 🍫💕</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Teddy Day -->
+<div class="slide">
+    <h1>🧸 10th – Teddy Day 🧸</h1>
+    <div class="pandas">
+        <img src="panda_teddy.gif">
+    </div>
+    <p>“தனியாக இருந்தா இந்த டெடியை கட்டிப்பிடிச்சு என்ன நினைச்சுக்கோ.” 
+    <n> nee tha yen teddy yenneku aprm athukunu teddy konji yenne verupethe kudathu🐼💖</n></p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Promise Day -->
+<div class="slide">
+    <h1>🤝 11th – Promise Day 🤝</h1>
+    <div class="pandas">
+        <img src="promise panda.webp">
+    </div>
+    <p>“எந்த சூழ்நிலையிலும் உன்னோட இருப்பேன் என்று வாக்குறுதி.” 🤝💞</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Hug Day -->
+<div class="slide">
+    <h1>🤗 12th – Hug Day 🤗</h1>
+    <div class="pandas">
+        <img src="hug panda.webp">
+    </div>
+    <p>“ஒரு ஹக் போதும்… என் நாள் முழுக்க சந்தோஷம்.” 🥰</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Kiss Day -->
+<div class="slide">
+    <h1>😘 13th – Kiss Day 😘</h1>
+    <div class="pandas">
+        <img src="kiss panda.webp">
+    </div>
+    <p>“உன் முத்தம் என் வாழ்க்கையின் இனிமையான தருணம்.” 💋💖</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Gift -->
+<div class="slide">
+    <h1>🎁 Special Gift 🎁</h1>
+    <div class="pandas">
+        <img src="gift 3.webp">
+    </div>
+    <p class="love-letter">
+        Hi da thango,My love for you is not temporary...ithu innaiku rombo spl inthe naal da maa ivelo naal nammeku ithu 3rd valentine aana inthe valentine nammaku rombo spl laa pochi leee😌
+
+Yelleme nalla pochi inthe marri ovvoru anbaiyo namme share panneno happyaa irukeno always naa onne santhosama vechipe nee varevaraiko tha inthe koncho sangetam yen theriyuma yenne conversation pogum le 😹 athuvo o kude tha 💌
+    </p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Song -->
+<div class="slide">
+    <h1>🎵 Our Song 🎵</h1>
+    <div class="pandas">    
+        <img src="sing panda.webp">
+    </div>
+    <audio controls>
+        <source src="Voice 260213_112422.m4a" type="audio/mpeg">
+    </audio>
+    <br>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Memory Video -->
+<div class="slide">
+    <h1>📹 Our Beautiful Memory 📹</h1>
+    <div class="pandas">
+        <img src="panda mem.gif">
+    </div>
+    <video controls>
+        <source src="vid-20260213-105426-308_l5eCUVIT.mp4" type="video/mp4">
+    </video>
+    <p>Together, every moment becomes unforgettable 💖</p>
+    <button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Final -->
+<div class="slide">
+    <h1>💖 Happy Valentine’s Day 💖</h1>
+    <div class="pandas">
+        <img src="bear.webp">
+    </div>
+    <p>You are my forever Onnu solleno happy 3rd valentines day my love inthe naal nu ille aana yellam naalo irukathu aana naa onne happya mudije aalvu yen kude irunthudu naa yenne pannalum itha naa o kitte kekurathu aprm yenne yen pondatiiiyaa naaa nalla pathupe yen kude iruntha ithu onnu sollikire yenne vide yarra irunthalo onne nalla pathuke mudiyathu naa adichi solluve😍😍😍💓💓💓💋💋💋😘😘👀👀🙈😍😘😍😘💋👀😍😘💋🙈💋💓🙈👀🙈😘💓🤌🙈😍😘👀💓💋🙈👀🙈😘😍🥰🥺🫶🥺🫶🥺🫶🥺🫶💋👀🙈😍😘💓💋👀🙈😘🙈👀💋💓💋👀🙈😍😘😍🙈👀💋💓💋👀🙈😍😘🙈👀👀💋💓🥺🫣🥺🫣🥺🫣🫣🫣🫣🫣🙈😘👀😍🫣🙈😍💋💓💓🙈🙈😘🫣🥺🙈🫶🫶🥺🌏🥺🫶🙈😘🙈👀💋🤌🤌💋💋🙈🙈🤌🤌🤌👀🙈😍😘🫣🥺🫶🌏🫶💋💋💋💋💋👀👀😍😍😘💓🤌🫶🥺🥰🫵🫵🫵🫵🫵🫵🫵🫵🫵🫵🫵🫶🥰🫵🫶🥺🌏💋💋💋💋💋👀😍🫶🫵🥰💋👀😍🫵💓🥰💋💋😍😍🫵🥰💓😘😘😘😘😘😘😘😘😘😳😳🫠🥺🤌🫣🫣🫣🫣🙈🙈🙈🫣💋💋🫣🫣🫣🫣🫣🫣🫣🫶🤭🤭😚😚☺️☺️😚😚😚☺️😚☺️😚😊😁🐼💘</p>
+    <button onclick="goToSlide(0)">Start Again 🔁</button>
+</div>
+
+<script>
+let current = 0;
+const slides = document.querySelectorAll('.slide');
+
+function nextSlide(){
+    if(current < slides.length - 1){
+        slides[current].classList.remove('active');
+        current++;
+        slides[current].classList.add('active');
+    }
+}
+
+function goToSlide(index){
+    slides[current].classList.remove('active');
+    current = index;
+    slides[current].classList.add('active');
+}
+
+function moveNo(btn){
+    btn.style.position='absolute';
+    btn.style.top=Math.random()*80+'%';
+    btn.style.left=Math.random()*80+'%';
+}
+</script>
+
+</body>
+</html>
